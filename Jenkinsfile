@@ -49,7 +49,7 @@ node('docker&&linux') {
         }
     }
 
-    if (infra.isTrusted()) {
+    if (infra.isTrustedCiController()) {
         stage ('Publish') {
             dir('jenkins/core/target') {
                 sh 'mv -v site core-taglib'
